@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armstrong Number Checker</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 350px;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input[type="number"]:focus {
+            border-color: #4caf50;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            background-color: #4caf50;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            min-height: 27px;
+        }
+        .success {
+            color: #2e7d32;
+        }
+        .error {
+            color: #c62828;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Armstrong Checker</h2>
+    <input type="number" id="numInput" placeholder="Enter a positive integer" min="0">
+    <button onclick="checkArmstrong()">Check Number</button>
+    <div id="resultMessage" class="result"></div>
+</div>
+
+<script>
+function checkArmstrong() {
+    const inputElement = document.getElementById("numInput");
+    const resultElement = document.getElementById("resultMessage");
+    const numString = inputElement.value.trim();
+    
+    // Validate input
+    if (numString === "" || isNaN(numString) || parseInt(numString) < 0) {
+        resultElement.textContent = "Please enter a valid positive number.";
+        resultElement.className = "result error";
+        return;
+    }
+
+    const numDigits = numString.length;
+    const originalNumber = parseInt(numString);
+    let sum = 0;
+    let temp = originalNumber;
+
+    // Calculate the sum of digits raise
+    //d to the power of numDigits
+    while (temp > 0) {
+        let digit = temp % 10;
+        sum += Math.pow(digit, numDigits);
+        temp = Math.floor(temp / 10);
+    }
+
+    // Display the result
+    if (sum === originalNumber) {
+        resultElement.textContent = `${originalNumber} is an Armstrong number! 🎉`;
+        resultElement.className = "result success";
+    } else {
+        resultElement.textContent = `${originalNumber} is NOT an Armstrong number.`;
+        resultElement.className = "result error";
+    }
+}
+</script>
+
+</body>
+</html>
